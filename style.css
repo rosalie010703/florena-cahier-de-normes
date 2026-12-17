@@ -41,10 +41,9 @@ hr.top{margin:0 0 56px}
 .section,.hero{position:relative;overflow:hidden}
 .blob{position:absolute;z-index:0;pointer-events:none;user-select:none}
 .blob-tl{left:0;top:0;width:min(42vw,740px)}
-.blob-pres{right:0;top:48%;width:min(22vw,400px)}
-.blob-logo-r{right:0;top:27%;width:min(38vw,640px)}
-.blob-logo-l{left:0;bottom:14%;width:min(34vw,560px)}
-.blob-logo-br{right:0;bottom:0;width:min(60vw,1000px)}
+.blob-logo-r{right:0;top:27%;height:35%;width:auto;max-width:none}
+.blob-logo-l{left:0;top:57%;height:23%;width:auto;max-width:none}
+.blob-logo-br{right:0;bottom:0;height:18%;width:auto;max-width:none}
 .blob-typo{right:0;top:28%;width:min(38vw,640px)}
 .blob-apps{right:0;bottom:0;width:min(66vw,1100px)}
 
@@ -63,16 +62,20 @@ hr.top{margin:0 0 56px}
 .intro{font-size:clamp(18px,1.3vw,20px);max-width:52ch;margin-bottom:56px}
 .sub{font-family:var(--f-body);font-size:24px;font-weight:400;margin:0 0 28px}
 .sub.small{font-size:20px;margin-top:56px}
-.photo-leaves{width:100%;max-width:440px;justify-self:end}
+/* photo des feuilles collée au bord droit de l’écran, comme dans le design */
+#presentation .split{grid-template-columns:minmax(0,1fr) min(28vw,500px);align-items:start}
+.leaves-wrap{--bleed:calc((100vw - min(var(--wrap),100vw)) / 2 + 40px);position:relative;width:min(33vw,620px);margin-right:calc(-1 * var(--bleed));justify-self:end}
+.photo-leaves{position:relative;width:100%;z-index:1}
+.leaves-blob{position:absolute;left:11%;top:81%;width:89%;max-width:none;z-index:0}
 
-.values{list-style:none;padding:0;margin:72px 0;display:grid;grid-template-columns:repeat(3,1fr);max-width:900px}
+.values{list-style:none;padding:0;margin:72px 0;position:relative;z-index:2;display:grid;grid-template-columns:repeat(3,1fr);max-width:900px}
 .values li{text-align:center;padding:0 28px}
 .values li+li{border-left:1.5px solid var(--encre)}
 .values svg{height:64px;width:auto;margin:0 auto 20px}
 .values h3{font-family:var(--f-body);text-transform:uppercase;letter-spacing:.04em;font-size:21px}
 .values p{margin:0 auto;max-width:24ch}
 
-.card{background:var(--rose);border-radius:var(--r);padding:40px 48px}
+.card{position:relative;z-index:2;background:var(--rose);border-radius:var(--r);padding:40px 48px}
 .audience{display:grid;grid-template-columns:auto auto 1fr;align-items:center;gap:48px}
 .audience h3{margin:0;font-family:var(--f-body);font-size:26px}
 .audience svg{height:80px;width:auto}
@@ -188,7 +191,9 @@ hr.top{margin:0 0 56px}
   .wrap{padding:0 22px}
   .hero-grid,.split,.elements{grid-template-columns:1fr}
   .hero-grid{min-height:0;padding-top:24px}
-  .hero-photo,.photo-leaves{justify-self:center;max-width:420px}
+  .hero-photo{justify-self:center;max-width:420px}
+  #presentation .split{grid-template-columns:1fr}
+  .leaves-wrap{--bleed:22px;width:80%;max-width:420px;margin-left:auto;margin-bottom:120px}
   .values{grid-template-columns:1fr;gap:40px}
   .values li+li{border-left:0;border-top:1.5px solid var(--encre);padding-top:40px}
   .audience{grid-template-columns:1fr;gap:18px;text-align:center}.audience svg{margin:0 auto}
