@@ -8,6 +8,7 @@
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:calc(var(--header) + 16px)}
+html,body{overflow-x:clip}
 body{margin:0;background:var(--creme);color:var(--encre);font-family:var(--f-body);font-size:clamp(17px,1.15vw,19px);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 img,svg{display:block;max-width:100%;height:auto}
 a{color:inherit}
@@ -39,7 +40,7 @@ hr.top{margin:0 0 56px}
 /* formes organiques */
 .section,.hero{position:relative;overflow:hidden}
 .blob{position:absolute;z-index:0;pointer-events:none;user-select:none}
-.blob-tl{left:0;top:0;width:min(50vw,880px)}
+.blob-tl{left:0;top:0;width:min(42vw,740px)}
 .blob-pres{right:0;top:48%;width:min(22vw,400px)}
 .blob-logo-r{right:0;top:27%;width:min(38vw,640px)}
 .blob-logo-l{left:0;bottom:14%;width:min(34vw,560px)}
